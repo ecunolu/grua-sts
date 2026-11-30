@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Proyecto Final · Grúa STS a escala</title>
 <link rel="stylesheet" href="tw.css">
+<style>#viewport{display:block!important}#stage{position:absolute!important;left:50%;top:50%;transform-origin:center center}</style>
 <script>window.MathJax={tex:{displayMath:[['$$','$$']]},svg:{fontCache:'global'},chtml:{displayAlign:'left'}};</script>
 <script src="lib/tex-svg.js" defer></script>
 </head>
@@ -67,7 +68,7 @@
 <div id="zoom" role="dialog" aria-label="Figura ampliada"><img alt=""></div>
 <script>
 const S=[...document.querySelectorAll('.slide')],st=document.getElementById('stage');let cur=0;
-function fit(){const k=Math.min(innerWidth/1600,innerHeight/900);st.style.transform=`scale(${k})`;}
+function fit(){const k=Math.min(innerWidth/1600,innerHeight/900);st.style.transform=`translate(-50%,-50%) scale(${k})`;}
 addEventListener('resize',fit);fit();
 function count(el){const raw=el.dataset.count;if(!raw||el.dataset.done)return;const neg=raw.trim().startsWith('−')||raw.trim().startsWith('-');
  const clean=raw.replace('−','').replace('-','').replace('≈','').trim();const v=parseFloat(clean);if(isNaN(v))return;const dec=(clean.split('.')[1]||'').length;
